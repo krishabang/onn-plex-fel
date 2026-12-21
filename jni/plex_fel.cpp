@@ -1,8 +1,8 @@
-// onn_nuvio_fel: Dolby Vision profile 7 FEL for Nuvio's built-in ExoPlayer
+// onn_plex_fel: Dolby Vision profile 7 FEL for Plex's built-in ExoPlayer
 // on the onn 4K Pro.
 //
 // Derived from kushmint's onn_syncler_fel (ONN4k-SynclerPatchModule). Zygisk module, active only in
-// the Nuvio packages below. It replaces the JNI natives of android.media.MediaCodec and does what
+// the Plex package below. It replaces the JNI natives of android.media.MediaCodec and does what
 // Kodi FEL's AndroidFEL.cpp does around the base layer decoder:
 //   configure:        a video/dolby-vision HEVC profile on a non-dvhe Amlogic DV decoder (the box hides
 //                     every DV profile, so ExoPlayer takes the first DV decoder: dav1, the AV1 one)
@@ -33,14 +33,13 @@
 
 #include "zygisk.hpp"
 
-#define TAG "NuvioFEL"
+#define TAG "PlexFEL"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
 
-// Nuvio: Play Store build, GitHub "full" build, and their debug variants.
-static const char* const kTargetPackages[] = {"com.nuvio.app", "com.nuvio.tv", "com.nuvio.appdebug",
-                                              "com.nuviodebug.com", "com.nuvio.tv.debug"};
+// Plex for Android TV.
+static const char* const kTargetPackages[] = {"com.plexapp.android"};
 static const char* kLibName = "libdvfelplay.so";
 
 // ---- libdvfelplay API (include/dvfelplay.h, API version 1), resolved with dlsym ----
@@ -638,7 +637,7 @@ static bool loadLib()
 }
 
 // ---- Zygisk ----
-class NuvioFel : public zygisk::ModuleBase
+class PlexFel : public zygisk::ModuleBase
 {
 public:
   void onLoad(zygisk::Api* api, JNIEnv* env) override
@@ -733,4 +732,4 @@ private:
   bool target_ = false;
 };
 
-REGISTER_ZYGISK_MODULE(NuvioFel)
+REGISTER_ZYGISK_MODULE(PlexFel)
