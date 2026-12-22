@@ -7,7 +7,8 @@ and enhancement layer composed.
 
 No LSPosed is needed, and nothing in Plex's APK is changed. Turn the module off or remove it and Plex is stock again.
 
-> Personal project, no support. Tested on one box (onn 4K Pro, 2nd gen "jarvis2", Magisk) with Plex for Android TV.
+> Personal project, no support. Tested on one box (onn 4K Pro, 2nd gen "jarvis2", Magisk) with Plex for Android TV
+> **10.26.0.2578** (the version before Plex's redesign; newer versions have not been tried).
 
 ## Credit
 
@@ -117,14 +118,24 @@ memfd. It is 32-bit only, so in a 64-bit process the hook stays off (the arm64 l
 
 ## Tested (onn 4K Pro, LLDV output)
 
+Plex for Android TV 10.26.0.2578 (`versionCode 966828321`).
+
 - P7 FEL UHD Blu-ray remux: `FEL on: 3840x2160` was logged, `dvfelctl status` showed `fel=1`, and FEL played in real
   playback.
+- P7 MEL title: plays as profile 8 (converted to 8.1).
+- P8.1 title: plays normally.
+- HDR10 and SDR titles: play normally.
+- Seeking: works. See the green frame below.
 
-Not tested yet: MEL, P8.1, HDR10, SDR, P5, long plays, seeking, Dolby Vision TVs (display-led).
+Not tested yet: P5, long plays across hours, Dolby Vision TVs (display-led). The checks above were informal playback
+checks on one box, not a systematic test run.
 
 ## Known issues
 
 - Only Plex's built-in ExoPlayer is covered.
+- Newer Plex versions have not been tried. The module hooks the media codec and the ExoPlayer that Plex ships, so a
+  redesigned app or a different player could need changes. Pin the app version if you want to stay on a working one.
+- When you seek, the frozen frame can show a green tint for a moment; playback then resumes normally without it.
 - If the server transcodes the video, or converts Dolby Vision, there is no enhancement layer left for the module.
 
 ## Building from source
