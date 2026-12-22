@@ -2,5 +2,5 @@ id=onn_plex_fel
 name=onn 4K Pro Plex DV FEL
 version=2026.12.18.1
 versionCode=2026121801
-author=kushmint (Plex port: Krille)
+author=kushmint (Plex port: krishabang)
 description=Dolby Vision profile 7 FEL in Plex's built-in ExoPlayer (needs Zygisk and the onn_dvfel module).
